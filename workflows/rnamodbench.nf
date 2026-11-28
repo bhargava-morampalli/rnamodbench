@@ -92,7 +92,8 @@ workflow RNAMODBENCH {
             meta.single_end = true
             meta.type = row.type
             meta.replicate = row.replicate
-            meta.fast5_dir = file(row.fast5_dir, checkIfExists: true)
+            def fast5_path = row.fast5_dir.replace('${projectDir}', projectDir.toString())
+            meta.fast5_dir  = file(fast5_path, checkIfExists: true)
             meta.rrna = target.toString().toLowerCase()  // Target rRNA type (e.g., '16s', '23s')
             [ meta, file(row.fastq, checkIfExists: true) ]
         }
