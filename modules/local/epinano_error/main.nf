@@ -11,7 +11,7 @@ process EPINANO_ERROR {
     output:
     tuple val(meta), path("${prefix}"), emit: results
     path "*.log"                      , emit: log, optional: true
-    tuple val("${task.process}"), val('epinano'), eval('git -C epinano_repo rev-parse --short HEAD 2>/dev/null || echo unknown'), emit: versions_epinano, topic: versions
+    tuple val("${task.process}"), val('epinano'), val('eba4700'), emit: versions_epinano, topic: versions
     tuple val("${task.process}"), val('python'), eval('python --version 2>&1 | sed \'s/Python //\' || echo unknown'), emit: versions_python, topic: versions
     tuple val("${task.process}"), val('R'), eval('R --version 2>&1 | head -1 | sed \'s/R version \\([^ ]*\\).*/\\1/\' || echo unknown'), emit: versions_r, topic: versions
 
@@ -45,8 +45,9 @@ process EPINANO_ERROR {
     # Clone EpiNano at pinned commit (not pip-installable — it's standalone scripts)
     EPINANO_HOME="${epinano_home}"
     if [ -z "\$EPINANO_HOME" ]; then
-        git clone --quiet https://github.com/novoalab/EpiNano.git epinano_repo
-        cd epinano_repo && git checkout --quiet eba4700953cc6e6e0ad0a4f846e7e071c43fe51c && cd ..
+        git init --quiet epinano_repo
+        git -C epinano_repo fetch --quiet --depth 1 https://github.com/novoalab/EpiNano.git eba4700953cc6e6e0ad0a4f846e7e071c43fe51c
+        git -C epinano_repo checkout --quiet FETCH_HEAD
         EPINANO_HOME="epinano_repo"
     fi
 

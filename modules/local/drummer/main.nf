@@ -11,7 +11,7 @@ process DRUMMER {
     output:
     tuple val(meta), path("${prefix}"), emit: results
     path "*.log"                      , emit: log, optional: true
-    tuple val("${task.process}"), val('drummer'), eval('git -C drummer_repo rev-parse --short HEAD 2>/dev/null || echo unknown'), emit: versions_drummer, topic: versions
+    tuple val("${task.process}"), val('drummer'), val('6683822'), emit: versions_drummer, topic: versions
     tuple val("${task.process}"), val('python'), eval('python --version 2>&1 | sed \'s/Python //\' || echo unknown'), emit: versions_python, topic: versions
 
     when:
@@ -67,8 +67,9 @@ PY
     # Clone DRUMMER at pinned commit (not pip-installable — standalone scripts)
     DRUMMER_HOME="${drummer_home}"
     if [ -z "\$DRUMMER_HOME" ]; then
-        git clone --quiet https://github.com/DepledgeLab/DRUMMER.git drummer_repo
-        cd drummer_repo && git checkout --quiet 6683822c6210083e4ab0eecb4b6327e3c55f4c46 && cd ..
+        git init --quiet drummer_repo
+        git -C drummer_repo fetch --quiet --depth 1 https://github.com/DepledgeLab/DRUMMER.git 6683822c6210083e4ab0eecb4b6327e3c55f4c46
+        git -C drummer_repo checkout --quiet FETCH_HEAD
         DRUMMER_HOME="drummer_repo"
     fi
 
