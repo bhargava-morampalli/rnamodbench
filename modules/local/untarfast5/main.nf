@@ -12,14 +12,13 @@ process UNTARFAST5 {
 
     output:
     tuple val(meta), path("${meta.id}"), emit: dir
-    tuple val("${task.process}"), val('tar'), eval('tar --version | head -n 1 | sed "s/^.*//"'), emit: versions_tar, topic: versions
+    tuple val("${task.process}"), val('tar'), eval('tar --version | head -n 1 | sed "s/^.* //"'), emit: versions_tar, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:
     def args = task.ext.args ?: ''
-    def prefix = task.ext.prefix ?: "${meta.id}"
     """
     mkdir -p ${meta.id}
     tar -xzf ${archive} -C ${meta.id} $args

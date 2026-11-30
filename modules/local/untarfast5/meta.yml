@@ -1,77 +1,55 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
-# # TODO nf-core: Add a description of the module and list keywords
 name: 'untarfast5'
-description: write your description here
+description: Unpack a .tar.gz archive of FAST5 files into a directory, so FAST5 inputs can be downloaded as one file
 keywords:
-    - sort
-    - example
-    - genomics
+    - untar
+    - fast5
+    - nanopore
 tools:
-    ## TODO nf-core: Add a description and other details for the software below
-    - 'untarfast5':
-          description: ''
-          homepage: ''
-          documentation: ''
-          tool_dev_url: ''
-          doi: ''
-          licence: null
-          identifier: null
-
+  - tar:
+      description: GNU tar archiving utility
+      homepage: https://www.gnu.org/software/tar/
+      documentation: https://www.gnu.org/software/tar/manual/
+      licence: ["GPL-3.0-or-later"]
 input:
-    ### TODO nf-core: Add a description of all of the variables used as input
-    - - meta:
-            type: map
-            description: |
-                Groovy Map containing sample information
-                e.g. `[ id:'sample1' ]`
-      - bam:
-            type: file
-            description: Sorted BAM/CRAM/SAM file
-            pattern: '*.{bam,cram,sam}'
-            ontologies:
-                - edam: 'http://edamontology.org/format_2572' # BAM
-                - edam: 'http://edamontology.org/format_2573' # CRAM
-                - edam: 'http://edamontology.org/format_3462' # SAM
-
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with the sample type
+          e.g. `[ id:'native_fast5', type:'native' ]`
+    - archive:
+        type: file
+        description: gzipped tar archive containing FAST5 files (any folder layout)
+        pattern: "*.{tar.gz,tgz}"
 output:
-    ### TODO nf-core: Add a description of all of the variables used as output
-    bam:
-        - - meta:
-                type: map
-                description: |
-                    Groovy Map containing sample information
-                    e.g. `[ id:'sample1' ]`
-          - '*.bam':
-                type: file
-                description: Sorted BAM/CRAM/SAM file
-                pattern: '*.{bam,cram,sam}'
-                ontologies:
-                    - edam: 'http://edamontology.org/format_2572' # BAM
-                    - edam: 'http://edamontology.org/format_2573' # CRAM
-                    - edam: 'http://edamontology.org/format_3462' # SAM
-    versions_untarfast5:
-        - - '${task.process}':
-                type: string
-                description: The name of the process
-          - 'untarfast5':
-                type: string
-                description: The name of the tool
-          - 'untarfast5 --version':
-                type: eval
-                description: The expression to obtain the version of the tool
-
+  dir:
+    - - meta:
+          type: map
+          description: Same map as the input
+      - ${meta.id}:
+          type: directory
+          description: Directory holding the unpacked FAST5 files
+  versions_tar:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - tar:
+          type: string
+          description: The name of the tool
+      - tar --version | head -n 1 | sed "s/^.* //":
+          type: eval
+          description: The expression to obtain the version of the tool
 topics:
-    versions:
-        - - ${task.process}:
-                type: string
-                description: The name of the process
-          - untarfast5:
-                type: string
-                description: The name of the tool
-          - untarfast5 --version:
-                type: eval
-                description: The expression to obtain the version of the tool
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - tar:
+          type: string
+          description: The name of the tool
+      - tar --version | head -n 1 | sed "s/^.* //":
+          type: eval
+          description: The expression to obtain the version of the tool
 authors:
-    - '@bhargava-morampalli'
+  - "@bhargava-morampalli"
 maintainers:
-    - '@bhargava-morampalli'
+  - "@bhargava-morampalli"

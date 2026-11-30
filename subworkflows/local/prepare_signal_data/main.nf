@@ -8,8 +8,7 @@ nextflow.enable.dsl=2
  * Inputs:
  *   - mapped_fastqs:   [ val(meta), path(fastq) ] - unified channel for all mapped FASTQs
  *   - mapped_bams:     [ val(meta), path(bam), path(bai) ] - unified channel for all mapped BAMs
- *   - native_fast5_dir: path(directory) - FAST5 directory for native samples
- *   - ivt_fast5_dir:    path(directory) - FAST5 directory for IVT samples
+ *   - fast5_dirs:      [ val(type), path(fast5_dir) ] - one FAST5 directory per sample type
  *
  * Outputs:
  *   - single_fast5: [ val(meta), path(fast5) ] - single-read FAST5 files for Tombo
@@ -27,8 +26,7 @@ workflow PREPARE_SIGNAL_DATA {
     take:
         mapped_fastqs     // [ val(meta), path(fastq) ] - unified channel
         mapped_bams       // [ val(meta), path(bam), path(bai) ] - unified channel
-        native_fast5_dir  // path(directory)
-        ivt_fast5_dir     // path(directory)
+        fast5_dirs        // [ val(type), path(fast5_dir) ] - one FAST5 directory per sample type
 
     main:
         // Join mapped FASTQs with BAMs by sample ID
@@ -42,12 +40,9 @@ workflow PREPARE_SIGNAL_DATA {
         // 2. Subset the FAST5 directory to get relevant files
         // Select correct FAST5 directory based on sample type (native/ivt)
         ch_fast5_subset_input = EXTRACT_READ_IDS.out.read_ids
-            .combine(native_fast5_dir)
-            .combine(ivt_fast5_dir)
-            .map { meta, read_ids, native_dir, ivt_dir ->
-                def fast5_dir = (meta.type == 'native') ? native_dir : ivt_dir
-                [ meta, read_ids, fast5_dir ]
-            }
+            .map { meta, read_ids -> [ meta.type, meta, read_ids ] }
+            .combine(fast5_dirs, by: 0)
+            .map { _type, meta, read_ids, fast5_dir -> [ meta, read_ids, fast5_dir ] }
 
         FAST5_SUBSET ( ch_fast5_subset_input )
 

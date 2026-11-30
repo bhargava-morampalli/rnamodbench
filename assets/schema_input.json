@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://raw.githubusercontent.com/bhargava-morampalli/rnamodbench/master/assets/schema_input.json",
+    "$id": "https://raw.githubusercontent.com/bhargava-morampalli/rnamodbench/main/assets/schema_input.json",
     "title": "bhargava-morampalli/rnamodbench pipeline - params.input schema",
     "description": "Schema for the file provided with params.input",
     "type": "array",
@@ -17,7 +17,8 @@
                 "type": "string",
                 "format": "file-path",
                 "pattern": "^\\S+\\.f(ast)?q(\\.gz)?$",
-                "errorMessage": "FastQ file must be provided, cannot contain spaces and must have extension '.fq', '.fq.gz', '.fastq' or '.fastq.gz'"
+                "errorMessage": "FastQ file must be provided, cannot contain spaces and must have extension '.fq', '.fq.gz', '.fastq' or '.fastq.gz'",
+                "exists": true
             },
             "type": {
                 "type": "string",
@@ -33,13 +34,14 @@
             },
             "fast5_dir": {
                 "type": "string",
-                "format": "directory-path",
+                "format": "path",
+                "exists": true,
                 "pattern": "^\\S+$",
-                "errorMessage": "FAST5 directory path must be provided and cannot contain spaces"
+                "errorMessage": "fast5_dir must be an existing FAST5 directory or a .tar.gz/.tgz archive of one, without spaces"
             },
             "target": {
                 "type": "string",
-                "pattern": "^[a-zA-Z0-9_]+[sS]?$",
+                "pattern": "^[A-Za-z0-9_]+$",
                 "errorMessage": "Target rRNA must be provided (e.g., 16s, 23s, 5s, 18s, 28s)",
                 "meta": ["rrna"]
             }
