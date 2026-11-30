@@ -136,12 +136,33 @@ workflow RNAMODBENCH {
 
     MAPPING_RRNA(reads, ch_references)
 
+    // Drop BAMs with too few primary mapped reads (e.g. a sample with no reads for a target).
+    // Counts come from samtools flagstat; an unparsable/empty flagstat (stub runs) counts as -1 = keep.
+    
+    ch_mapped_counts = MAPPING_RRNA.out.flagstat.map { meta, flagstat ->
+        def line = flagstat.readLines().find { l -> l.contains('primary mapped') }
+        [ meta, line ? (line.tokenize(' ')[0] as long) : -1L ]
+    }
+
+    ch_bams_checked = MAPPING_RRNA.out.mapped_bams
+        .join(ch_mapped_counts)
+        .branch { _meta, _bam, _bai, n_mapped ->
+            pass: n_mapped < 0 || n_mapped >= params.min_mapped_reads
+            fail: true
+        }
+
+    ch_bams_checked.fail.map { meta, _bam, _bai, n_mapped ->
+        log.warn "Skipping '${meta.id}': ${n_mapped} primary mapped reads (< --min_mapped_reads ${params.min_mapped_reads})"
+    }
+
+    ch_mapped_bams = ch_bams_checked.pass.map { meta, bam, bai, _n -> [ meta, bam, bai ] }
+
     // =========================================================================
     // QC STATS
     // =========================================================================
     // Unified BAM channel - QC_STATS processes all BAMs regardless of target
 
-    QC_STATS(MAPPING_RRNA.out.mapped_bams)
+    QC_STATS(ch_mapped_bams)
 
     // =========================================================================
     // PREPARE SIGNAL DATA
@@ -170,7 +191,7 @@ workflow RNAMODBENCH {
 
     PREPARE_SIGNAL_DATA(
         MAPPING_RRNA.out.mapped_fastqs,
-        MAPPING_RRNA.out.mapped_bams,
+        ch_mapped_bams,
         ch_fast5_dirs
     )
 
@@ -192,7 +213,7 @@ workflow RNAMODBENCH {
         SIGNAL_PROCESSING.out.tombo_resquiggled,
         SIGNAL_PROCESSING.out.eventalign,
         SIGNAL_PROCESSING.out.eventalign_xpore,
-        MAPPING_RRNA.out.mapped_bams,
+        ch_mapped_bams,
         ch_ref_map
     )
     ch_report_trigger = MODIFICATION_CALLING.out.done
