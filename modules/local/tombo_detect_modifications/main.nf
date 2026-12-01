@@ -3,8 +3,9 @@ process TOMBO_DETECT_MODIFICATIONS {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    // No pre-built container available for ont-tombo - Wave will build from conda environment
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/ont-tombo_numpy_pandas_python:b8ae9a4174af1f1f' :
+        'community.wave.seqera.io/library/ont-tombo_numpy_pandas_python:09e7fad9590bd00b' }"
 
     input:
     tuple val(key), val(types), path(fast5_dirs)
@@ -19,8 +20,8 @@ process TOMBO_DETECT_MODIFICATIONS {
 
     script:
     def prefix = task.ext.prefix ?: "${key}"
-    def native_idx = types.findIndexOf { it -> it == 'native' }
-    def ivt_idx = types.findIndexOf { it -> it == 'ivt' }
+    def native_idx = types.findIndexOf { t -> t == 'native' }
+    def ivt_idx = types.findIndexOf { t -> t == 'ivt' }
     def native_dir = fast5_dirs[native_idx]
     def ivt_dir = fast5_dirs[ivt_idx]
     """

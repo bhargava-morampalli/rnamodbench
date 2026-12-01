@@ -36,7 +36,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.txt':
+      - "*.txt":
           type: file
           description: Per-base depth coverage file
           pattern: "*.txt"

@@ -52,10 +52,10 @@ output:
             outSampComp_results.tsv, outSampComp_stats.tsv)
           pattern: "*_sampcomp"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_nanocompore:
     - - ${task.process}:
           type: string

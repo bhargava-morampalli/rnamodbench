@@ -1,20 +1,21 @@
-name: yanocomp
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
 channels:
   - conda-forge
   - bioconda
 dependencies:
-  - pip
-  - git
-  - python=3.8
-  - numpy<1.20
-  - scipy
-  - pandas>=1.1
-  - statsmodels
-  - pomegranate>=0.13.3
-  - joblib=0.17.0
-  - scikit-learn
-  - h5py=2.10.0
-  - click
+  - conda-forge::click=8.1.7
+  - conda-forge::click-log=0.4.0
+  - conda-forge::git=2.45.1
+  - conda-forge::h5py=2.10.0
+  - conda-forge::joblib=0.17.0
+  - conda-forge::numpy=1.19.5
+  - conda-forge::pandas=1.4.4
+  - conda-forge::pip=24.3.1
+  - conda-forge::pomegranate=0.13.3
+  - conda-forge::python=3.8.19
+  - conda-forge::scikit-learn=1.0.2
+  - conda-forge::scipy=1.9.1
+  - conda-forge::statsmodels=0.13.2
   - pip:
-     - click_log
-     - git+https://github.com/bhargava-morampalli/yanocomp.git@a9ae9656ddea9fa02573e4e35c8746f1f3b2dabf
+      - git+https://github.com/bhargava-morampalli/yanocomp.git@a9ae9656ddea9fa02573e4e35c8746f1f3b2dabf

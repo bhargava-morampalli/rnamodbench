@@ -1,8 +1,10 @@
-name: tombo
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
 channels:
-  - bioconda
   - conda-forge
+  - bioconda
 dependencies:
-  - ont-tombo=1.5.1
-  - numpy<1.20
-  - python=3.7
+  - bioconda::ont-tombo=1.5.1
+  - conda-forge::numpy=1.19.5
+  - conda-forge::pandas=1.3.4
+  - conda-forge::python=3.7.12

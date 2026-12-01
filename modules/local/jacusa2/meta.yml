@@ -56,10 +56,10 @@ output:
             detection
           pattern: "*_jacusa2.bed"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_jacusa2:
     - - ${task.process}:
           type: string

@@ -1,6 +1,6 @@
 # bhargava-morampalli/rnamodbench
 
-[![Nextflow](https://img.shields.io/badge/nextflow-%E2%89%A525.04.0-23aa62.svg)](https://www.nextflow.io/)
+[![Nextflow](https://img.shields.io/badge/nextflow-%E2%89%A525.10.4-23aa62.svg)](https://www.nextflow.io/)
 [![run with conda](http://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/en/latest/)
 [![run with docker](https://img.shields.io/badge/run%20with-docker-0db7ed?labelColor=000000&logo=docker)](https://www.docker.com/)
 [![run with singularity](https://img.shields.io/badge/run%20with-singularity-1d355c.svg?labelColor=000000)](https://sylabs.io/docs/)
@@ -23,6 +23,7 @@
 ![rnamodbench metro map](docs/images/metro_map.svg)
 
 Caller input routing:
+
 - `tombo`: resquiggled single FAST5
 - `yanocomp`, `nanocompore`: `eventalign` output with read names
 - `xpore`: `eventalign_xpore` output with read index
@@ -56,12 +57,12 @@ nextflow run main.nf \
 
 ### 3) Common profiles
 
-| Profile | Description |
-| --- | --- |
-| `singularity` | Use Singularity containers |
-| `docker` | Use Docker containers |
+| Profile           | Description                  |
+| ----------------- | ---------------------------- |
+| `singularity`     | Use Singularity containers   |
+| `docker`          | Use Docker containers        |
 | `conda` / `mamba` | Use Conda/Mamba environments |
-| `test` | Run with minimal test data |
+| `test`            | Run with minimal test data   |
 
 ## Inputs
 
@@ -71,14 +72,14 @@ Required CSV columns:
 
 Note: sample CSVs in this repository use placeholder paths and must be edited for your local filesystems and datasets.
 
-| Column | Description |
-| --- | --- |
-| `sample` | Unique sample ID (no spaces) |
-| `fastq` | FASTQ path (`.fq`, `.fastq`, optionally `.gz`) |
-| `type` | `native` or `ivt` |
-| `replicate` | Replicate identifier (`rep1`, `rep2`, ...) |
-| `fast5_dir` | Directory containing FAST5 files |
-| `target` | Target label (for example `16s`, `23s`, `5s`) |
+| Column      | Description                                    |
+| ----------- | ---------------------------------------------- |
+| `sample`    | Unique sample ID (no spaces)                   |
+| `fastq`     | FASTQ path (`.fq`, `.fastq`, optionally `.gz`) |
+| `type`      | `native` or `ivt`                              |
+| `replicate` | Replicate identifier (`rep1`, `rep2`, ...)     |
+| `fast5_dir` | Directory containing FAST5 files               |
+| `target`    | Target label (for example `16s`, `23s`, `5s`)  |
 
 Example:
 
@@ -94,10 +95,10 @@ ivt_23s_rep1,/data/ivt_23s_rep1.fastq.gz,ivt,rep1,/data/ivt_fast5,23s
 
 Required CSV columns:
 
-| Column | Description |
-| --- | --- |
-| `target` | Target label matching samplesheet `target` |
-| `reference` | FASTA path for that target |
+| Column      | Description                                |
+| ----------- | ------------------------------------------ |
+| `target`    | Target label matching samplesheet `target` |
+| `reference` | FASTA path for that target                 |
 
 Example:
 
@@ -109,17 +110,17 @@ target,reference
 
 ## Modification Callers
 
-| Tool | Approach | Input |
-| --- | --- | --- |
-| Tombo | Signal-level de novo detection | Resquiggled FAST5 |
-| Yanocomp | GMM-based current comparison | Eventalign HDF5 |
-| Nanocompore | Sample comparison | Eventalign collapsed |
-| xPore | Bayesian differential modification | Eventalign (read index) |
-| ELIGOS | Error signature analysis | Paired BAMs |
-| EpiNano-Error | Mismatch-based comparison | Paired BAMs |
-| DiffErr | Differential error rate | Paired BAMs |
-| DRUMMER | Odds-ratio based detection | Paired BAMs |
-| JACUSA2 | Variant-like site detection | Paired BAMs |
+| Tool          | Approach                           | Input                   |
+| ------------- | ---------------------------------- | ----------------------- |
+| Tombo         | Signal-level de novo detection     | Resquiggled FAST5       |
+| Yanocomp      | GMM-based current comparison       | Eventalign HDF5         |
+| Nanocompore   | Sample comparison                  | Eventalign collapsed    |
+| xPore         | Bayesian differential modification | Eventalign (read index) |
+| ELIGOS        | Error signature analysis           | Paired BAMs             |
+| EpiNano-Error | Mismatch-based comparison          | Paired BAMs             |
+| DiffErr       | Differential error rate            | Paired BAMs             |
+| DRUMMER       | Odds-ratio based detection         | Paired BAMs             |
+| JACUSA2       | Variant-like site detection        | Paired BAMs             |
 
 > Each `target + replicate` requires both `native` and `ivt` samples. See [docs/usage.md](docs/usage.md) for parameter details.
 
@@ -127,25 +128,25 @@ target,reference
 
 Key output directories under `--outdir`:
 
-| Directory | Contents |
-| --- | --- |
-| `mapping/` | Sorted BAMs and indices |
-| `qc/` | Flagstat, depth, coverage, NanoPlot |
-| `modifications/` | Per-tool modification calls |
-| `logs/` | Per-tool log files |
-| `pipeline_info/` | Execution reports, timeline, DAG, software versions |
+| Directory              | Contents                                                       |
+| ---------------------- | -------------------------------------------------------------- |
+| `mapping/`             | Sorted BAMs and indices                                        |
+| `qc/`                  | Flagstat, depth, coverage, NanoPlot                            |
+| `modifications/`       | Per-tool modification calls                                    |
+| `logs/`                | Per-tool log files                                             |
+| `pipeline_info/`       | Execution reports, timeline, DAG, software versions            |
 | `downstream_analysis/` | Benchmark metrics, visualizations (if `--run_downstream true`) |
 
 See [docs/output.md](docs/output.md) for full details.
 
 ## Documentation
 
-| Document | Description |
-| --- | --- |
-| [docs/usage.md](docs/usage.md) | Parameters and configuration |
-| [docs/output.md](docs/output.md) | Output file descriptions |
-| [docs/downstream_analysis.md](docs/downstream_analysis.md) | Downstream analysis usage |
-| [CITATIONS.md](CITATIONS.md) | Tool citations |
+| Document                                                   | Description                  |
+| ---------------------------------------------------------- | ---------------------------- |
+| [docs/usage.md](docs/usage.md)                             | Parameters and configuration |
+| [docs/output.md](docs/output.md)                           | Output file descriptions     |
+| [docs/downstream_analysis.md](docs/downstream_analysis.md) | Downstream analysis usage    |
+| [CITATIONS.md](CITATIONS.md)                               | Tool citations               |
 
 ## Credits
 

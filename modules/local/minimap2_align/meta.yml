@@ -41,7 +41,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.sam':
+      - "*.sam":
           type: file
           description: Alignment output in SAM format
           pattern: "*.sam"

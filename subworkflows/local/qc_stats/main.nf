@@ -19,7 +19,6 @@ nextflow.enable.dsl=2
  *       Results are organized by meta.rrna and meta.type in output directories.
  */
 
-include { SAMTOOLS_FLAGSTAT } from '../../../modules/local/samtools_flagstat'
 include { SAMTOOLS_DEPTH    } from '../../../modules/local/samtools_depth'
 include { NANOPLOT_BAM      } from '../../../modules/local/nanoplot_bam'
 include { COVERAGE_PLOT     } from '../../../modules/local/coverage_plot'
@@ -32,9 +31,6 @@ workflow QC_STATS {
         // Extract just BAM files (without BAI) for tools that don't need index
         ch_bams = bams.map { meta, bam, _bai -> [ meta, bam ] }
 
-        // Mapping statistics with samtools flagstat
-        SAMTOOLS_FLAGSTAT ( ch_bams )
-
         // Calculate depth per position
         SAMTOOLS_DEPTH ( ch_bams )
 
@@ -45,7 +41,6 @@ workflow QC_STATS {
         NANOPLOT_BAM ( ch_bams )
 
     emit:
-        flagstat = SAMTOOLS_FLAGSTAT.out.flagstat  // [ val(meta), path(flagstat) ]
         depth    = SAMTOOLS_DEPTH.out.depth        // [ val(meta), path(depth) ]
         plots    = COVERAGE_PLOT.out.plot          // [ val(meta), path(plot) ]
         nanoplot = NANOPLOT_BAM.out.stats          // [ val(meta), path(stats) ]

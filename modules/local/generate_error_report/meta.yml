@@ -26,27 +26,27 @@ output:
     - - process_status.tsv:
           type: file
           description: process_status output file
-          pattern: '*'
+          pattern: "*"
   log_events:
     - - log_events.tsv:
           type: file
           description: log_events output file
-          pattern: '*'
+          pattern: "*"
   availability:
     - - tool_availability_per_run.tsv:
           type: file
           description: availability output file
-          pattern: '*'
+          pattern: "*"
   html:
     - - error_summary.html:
           type: file
           description: html output file
-          pattern: '*'
+          pattern: "*"
   csv:
     - - error_summary.csv:
           type: file
           description: csv output file
-          pattern: '*'
+          pattern: "*"
   versions_python:
     - - ${task.process}:
           type: string

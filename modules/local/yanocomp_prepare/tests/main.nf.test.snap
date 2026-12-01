@@ -15,15 +15,15 @@
                     [
                         "YANOCOMP_PREPARE",
                         "yanocomp",
-                        "unknown"
+                        "0.2"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-13T12:40:21.206307372",
+        "timestamp": "2026-12-02T00:09:13.457913789",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.11.0"
         }
     }
 }

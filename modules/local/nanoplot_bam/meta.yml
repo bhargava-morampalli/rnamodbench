@@ -43,7 +43,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.feather':
+      - "*.feather":
           type: file
           description: Statistics extracted from BAM file in feather format (Apache
             Arrow)

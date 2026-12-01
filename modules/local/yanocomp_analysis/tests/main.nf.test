@@ -12,7 +12,6 @@ nextflow_process {
     // Integration test disabled due to missing container (using python:3.9 placeholder)
 
     test("Should work in stub mode") {
-        config "modules/local/yanocomp_analysis/tests/nextflow.config"
 
         options "-stub"
 

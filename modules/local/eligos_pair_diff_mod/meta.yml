@@ -55,10 +55,10 @@ output:
             with p-values, odds ratios, and ESB values
           pattern: "*_eligos"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_eligos2:
     - - ${task.process}:
           type: string

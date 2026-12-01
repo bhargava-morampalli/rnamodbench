@@ -3,8 +3,9 @@ process COVERAGE_PLOT {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    // No pre-built container available - Wave will build from conda environment
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/matplotlib_pandas_python_seaborn:3cfdc99d28fb8da2' :
+        'community.wave.seqera.io/library/matplotlib_pandas_python_seaborn:d8e963765f975e2c' }"
 
     input:
     tuple val(meta), path(depth)

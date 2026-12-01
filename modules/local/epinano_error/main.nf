@@ -3,7 +3,7 @@ process EPINANO_ERROR {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container null
+    container 'ghcr.io/bhargava-morampalli/rnamodbench-epinano:eba4700-1'
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)
@@ -11,7 +11,7 @@ process EPINANO_ERROR {
     output:
     tuple val(meta), path("${prefix}"), emit: results
     path "*.log"                      , emit: log, optional: true
-    tuple val("${task.process}"), val('epinano'), eval('git -C epinano_repo rev-parse --short HEAD 2>/dev/null || echo unknown'), emit: versions_epinano, topic: versions
+    tuple val("${task.process}"), val('epinano'), val('eba4700'), emit: versions_epinano, topic: versions
     tuple val("${task.process}"), val('python'), eval('python --version 2>&1 | sed \'s/Python //\' || echo unknown'), emit: versions_python, topic: versions
     tuple val("${task.process}"), val('R'), eval('R --version 2>&1 | head -1 | sed \'s/R version \\([^ ]*\\).*/\\1/\' || echo unknown'), emit: versions_r, topic: versions
 
@@ -24,7 +24,7 @@ process EPINANO_ERROR {
     def zscore_threshold = task.ext.zscore ?: '3'
     def coverage_threshold = task.ext.coverage ?: '30'
     def error_threshold = task.ext.error_threshold ?: '0.1'
-    def epinano_home = task.ext.epinano_home ?: ''
+    def epinano_home = task.ext.epinano_home ?: '${EPINANO_HOME:-}'
     """
     # Capture stdout and stderr to log file
     exec > >(tee -a ${prefix}.log) 2>&1
@@ -42,11 +42,13 @@ process EPINANO_ERROR {
 
     mkdir -p ${prefix}
 
-    # Clone EpiNano at pinned commit (not pip-installable — it's standalone scripts)
+    # EpiNano is standalone scripts, not a package. The container sets EPINANO_HOME=/opt/epinano;
+    # without it (e.g. -profile conda) fetch the same pinned commit into the task directory.
     EPINANO_HOME="${epinano_home}"
     if [ -z "\$EPINANO_HOME" ]; then
-        git clone --quiet https://github.com/novoalab/EpiNano.git epinano_repo
-        cd epinano_repo && git checkout --quiet eba4700953cc6e6e0ad0a4f846e7e071c43fe51c && cd ..
+        git init --quiet epinano_repo
+        git -C epinano_repo fetch --quiet --depth 1 https://github.com/novoalab/EpiNano.git eba4700953cc6e6e0ad0a4f846e7e071c43fe51c
+        git -C epinano_repo checkout --quiet FETCH_HEAD
         EPINANO_HOME="epinano_repo"
     fi
 

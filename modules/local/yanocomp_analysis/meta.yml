@@ -40,7 +40,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.bed':
+      - "*.bed":
           type: file
           description: BED file with detected modification sites and statistics
           pattern: "*.bed"
@@ -50,15 +50,15 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*_sm_preds.json':
+      - "*_sm_preds.json":
           type: file
           description: JSON file with per-site statistical model predictions
           pattern: "*_sm_preds.json"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_yanocomp:
     - - ${task.process}:
           type: string

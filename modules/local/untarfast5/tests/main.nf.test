@@ -1,0 +1,59 @@
+nextflow_process {
+
+    name "Test Process UNTARFAST5"
+    script "../main.nf"
+    process "UNTARFAST5"
+
+    tag "modules"
+    tag "modules_local"
+    tag "untarfast5"
+
+    test("native FAST5 archive") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'native_fast5', type:'native' ],
+                    file("${projectDir}/modules/local/untarfast5/tests/data/native_rep1_fast5.tar.gz", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.dir[0][1]).resolve('native_rep1/batch0.fast5').exists() },
+                { assert snapshot(
+                    process.out.versions_tar,
+                    path(process.out.dir[0][1]).resolve('native_rep1/filename_mapping.txt')
+                ).match() }
+            )
+        }
+
+    }
+
+    test("native FAST5 archive - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'native_fast5', type:'native' ],
+                    file("${projectDir}/modules/local/untarfast5/tests/data/native_rep1_fast5.tar.gz", checkIfExists: true)
+                ]
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

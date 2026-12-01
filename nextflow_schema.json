@@ -89,6 +89,13 @@
                     "default": "-ax splice -uf -k14 --secondary=no",
                     "description": "Additional arguments for minimap2.",
                     "fa_icon": "fas fa-cog"
+                },
+                "min_mapped_reads": {
+                "type": "integer",
+                "default": 1,
+                "minimum": 0,
+                "description": "Skip a sample for a target when its BAM has fewer primary mapped reads than this.",
+                "fa_icon": "fas fa-filter"
                 }
             }
         },

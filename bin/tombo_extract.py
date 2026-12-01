@@ -55,7 +55,7 @@ def parse_args():
 def extract_tombo_stats(statfile, chrom, strand, start, end, output):
     """
     Extract regional statistics from Tombo stats file
-    
+
     Args:
         statfile: Path to Tombo statistics file
         chrom: Chromosome/contig name
@@ -67,16 +67,16 @@ def extract_tombo_stats(statfile, chrom, strand, start, end, output):
     try:
         # Load Tombo statistics
         sample_level_stats = tombo_stats.LevelStats(statfile)
-        
+
         # Get regional statistics
         reg_level_stats = sample_level_stats.get_reg_stats(chrom, strand, start, end)
-        
+
         # Convert to DataFrame and save as CSV
         df = pd.DataFrame(reg_level_stats)
         df.to_csv(output, index=False)
-        
+
         print(f"Successfully extracted {len(df)} positions to {output}")
-        
+
     except Exception as e:
         sys.stderr.write(f"Error extracting Tombo statistics: {e}\n")
         sys.exit(1)
@@ -85,7 +85,7 @@ def extract_tombo_stats(statfile, chrom, strand, start, end, output):
 def main():
     """Main function"""
     args = parse_args()
-    
+
     extract_tombo_stats(
         statfile=args.statfile,
         chrom=args.chrom,

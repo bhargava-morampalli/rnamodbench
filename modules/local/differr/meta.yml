@@ -65,10 +65,10 @@ output:
           description: Optional HDF5 file with per-reference basecall data
           pattern: "*_differr.hdf5"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_differr:
     - - ${task.process}:
           type: string

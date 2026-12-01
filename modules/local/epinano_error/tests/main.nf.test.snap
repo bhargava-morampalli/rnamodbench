@@ -12,14 +12,19 @@
                             "replicate": "rep1",
                             "rrna": "16s"
                         },
-                        "test_16s_rep1_epinano_error"
+                        [
+                            "ivt_per_site.csv",
+                            "native_per_site.csv",
+                            "test_16s_rep1_mismatch_diff_err.csv",
+                            "test_16s_rep1_sumerr_diff_err.csv"
+                        ]
                     ]
                 ],
                 "versions_epinano": [
                     [
                         "EPINANO_ERROR",
                         "epinano",
-                        "unknown"
+                        "eba4700"
                     ]
                 ],
                 "versions_python": [
@@ -38,10 +43,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-06-08T02:46:48.645298858",
+        "timestamp": "2026-12-02T00:06:43.314071284",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.11.0"
         }
     }
 }

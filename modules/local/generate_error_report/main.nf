@@ -3,8 +3,10 @@ process GENERATE_ERROR_REPORT {
     label 'process_single'
     cache false
 
-    conda "${moduleDir}/../downstream_analysis/environment.yml"
-    container null
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/pandas_python:0c1ef326c8f2d320' :
+        'community.wave.seqera.io/library/pandas_python:0219dce7b5f2fadb' }"
 
     input:
     val run_dir

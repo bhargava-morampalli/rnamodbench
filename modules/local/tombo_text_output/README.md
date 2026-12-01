@@ -7,11 +7,13 @@ This module requires both `ont-tombo` and `pandas` to function properly. The mod
 ### Recommended Usage with Wave (Modern rnamodbench Standard)
 
 **Use the Wave profile** (Automatic container building):
+
 ```bash
 nextflow run main.nf -profile wave
 ```
 
 Wave will automatically:
+
 - Build a container from the `environment.yml` specification
 - Include both ont-tombo and pandas
 - Cache the container for future runs
@@ -20,9 +22,11 @@ Wave will automatically:
 ### Alternative Usage Options:
 
 1. **Conda Profile** (Local installation):
+
    ```bash
    nextflow run main.nf -profile conda
    ```
+
    Installs packages locally from `environment.yml`.
 
 2. **Enable Wave in config** (For custom setups):
@@ -34,6 +38,7 @@ Wave will automatically:
 ### Environment Specification
 
 The `environment.yml` follows rnamodbench standards:
+
 - Includes Renovate comments for automated dependency updates
 - Specifies exact versions for reproducibility
 - Uses conda-forge and bioconda channels
@@ -41,12 +46,14 @@ The `environment.yml` follows rnamodbench standards:
 ### Testing
 
 The nf-test suite includes:
+
 - **Stub mode test**: ✓ Always passes (validates module structure)
 - **Full execution test**: ✓ Passes with `-profile wave` or `-profile conda`
 
 ### Wave Benefits
 
 Wave provides:
+
 - **Automatic container building** from conda specifications
 - **Multi-architecture support** (AMD64, ARM64, etc.)
 - **Container caching** for faster subsequent runs

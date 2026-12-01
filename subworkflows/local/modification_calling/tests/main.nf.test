@@ -13,7 +13,6 @@ nextflow_workflow {
     tag "xpore"
 
     test("Should work in stub mode") {
-        config "subworkflows/local/modification_calling/tests/nextflow.config"
 
         options "-stub"
 

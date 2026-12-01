@@ -44,11 +44,11 @@ nextflow_workflow {
                     [ meta_23s_ivt, stub_bam, stub_bai ]
                 )
 
-                // input[2]: native_fast5_dir
-                input[2] = channel.value(stub_fast5_native)
-
-                // input[3]: ivt_fast5_dir
-                input[3] = channel.value(stub_fast5_ivt)
+                // input[2]: one FAST5 directory per sample type [ type, dir ]
+                input[2] = channel.of(
+                    [ 'native', stub_fast5_native ],
+                    [ 'ivt',    stub_fast5_ivt ]
+                )
                 """
             }
         }

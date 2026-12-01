@@ -17,11 +17,12 @@ nextflow.enable.dsl=2
  * Note: Downstream branching should be done by consumers using meta.rrna and meta.type
  */
 
-include { MINIMAP2_ALIGN     } from '../../../modules/local/minimap2_align'
-include { SAMTOOLS_VIEW      } from '../../../modules/local/samtools_view'
-include { SAMTOOLS_SORT      } from '../../../modules/local/samtools_sort'
-include { SAMTOOLS_INDEX     } from '../../../modules/local/samtools_index'
-include { EXTRACT_MAPPED_READS } from '../../../modules/local/extract_mapped_reads'
+include { MINIMAP2_ALIGN        } from '../../../modules/local/minimap2_align'
+include { SAMTOOLS_VIEW         } from '../../../modules/local/samtools_view'
+include { SAMTOOLS_SORT         } from '../../../modules/local/samtools_sort'
+include { SAMTOOLS_INDEX        } from '../../../modules/local/samtools_index'
+include { EXTRACT_MAPPED_READS  } from '../../../modules/local/extract_mapped_reads'
+include { SAMTOOLS_FLAGSTAT     } from '../../../modules/local/samtools_flagstat'
 
 workflow MAPPING_RRNA {
     take:
@@ -68,6 +69,9 @@ workflow MAPPING_RRNA {
         // Index BAM files
         SAMTOOLS_INDEX ( SAMTOOLS_SORT.out.bam )
 
+        // Mapping stats using flagstat
+        SAMTOOLS_FLAGSTAT ( SAMTOOLS_SORT.out.bam )
+
         // Extract mapped reads from SAM files as FASTQ
         EXTRACT_MAPPED_READS ( MINIMAP2_ALIGN.out.sam )
 
@@ -76,6 +80,7 @@ workflow MAPPING_RRNA {
             .join(SAMTOOLS_INDEX.out.bai)
 
     emit:
-        mapped_bams   = ch_bam_bai                    // [ val(meta), path(bam), path(bai) ]
-        mapped_fastqs = EXTRACT_MAPPED_READS.out.fastq // [ val(meta), path(fastq) ]
+        mapped_bams     = ch_bam_bai                    // [ val(meta), path(bam), path(bai) ]
+        mapped_fastqs   = EXTRACT_MAPPED_READS.out.fastq // [ val(meta), path(fastq) ]
+        flagstat        = SAMTOOLS_FLAGSTAT.out.flagstat // [ val(meta), path(flagstat) ]
 }

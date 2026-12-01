@@ -5,10 +5,14 @@
                 "fast5": [
                     [
                         {
-                            "fast5_dir": "fast5_input",
+                            "fast5_dir": [
+                                "batch_0.fast5"
+                            ],
                             "id": "test_stub"
                         },
-                        "fast5_subset"
+                        [
+                            
+                        ]
                     ]
                 ],
                 "versions_ont_fast5_api": [
@@ -20,10 +24,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-13T12:37:28.371054064",
+        "timestamp": "2026-12-02T00:07:22.163681155",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.11.0"
         }
     }
 }

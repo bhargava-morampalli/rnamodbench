@@ -16,6 +16,13 @@ include { SIGNAL_PROCESSING    } from '../subworkflows/local/signal_processing'
 include { MODIFICATION_CALLING } from '../subworkflows/local/modification_calling'
 include { DOWNSTREAM_ANALYSIS  } from '../modules/local/downstream_analysis'
 include { GENERATE_ERROR_REPORT } from '../modules/local/generate_error_report'
+include { UNTARFAST5           } from '../modules/local/untarfast5'
+include { samplesheetToList     } from 'plugin/nf-schema'
+
+// Canonical identity of a FAST5 source: real path for local files, full URI for remote ones
+def fast5SourceKey(Path p) {
+    return p.toUri().scheme == 'file' ? p.toRealPath().toString() : p.toUriString()
+}
 
 workflow RNAMODBENCH {
     // =========================================================================
@@ -74,28 +81,19 @@ workflow RNAMODBENCH {
     // =========================================================================
     // PARSE SAMPLESHEET
     // =========================================================================
-    // Uses nf-schema plugin to validate against schema
-    // Creates channel: [ val(meta), path(fastq) ]
-    // meta contains: id, single_end, type, replicate, fast5_dir, rrna
+    // Creates ch_samples: [ val(meta), path(fastq), path(fast5_dir_or_archive) ]
+    //         reads:      [ val(meta), path(fastq) ]
+    // meta contains: id, single_end, type, replicate, rrna
 
-    reads = channel
-        .fromPath(params.input, checkIfExists: true)
-        .splitCsv(header: true, sep: ',')
-        .map { row ->
-            def target = row.target ?: row.rrna
-            if (!target) {
-                error "ERROR: Samplesheet row for sample '${row.sample}' is missing required target column."
-            }
-
-            def meta = [:]
-            meta.id = row.sample
-            meta.single_end = true
-            meta.type = row.type
-            meta.replicate = row.replicate
-            meta.fast5_dir = file(row.fast5_dir, checkIfExists: true)
-            meta.rrna = target.toString().toLowerCase()  // Target rRNA type (e.g., '16s', '23s')
-            [ meta, file(row.fastq, checkIfExists: true) ]
+    // samplesheetToList validates every row against assets/schema_input.json
+    // (patterns, allowed values, file/dir existence) and returns [ meta, fastq, fast5 ]
+    ch_samples = channel
+        .fromList(samplesheetToList(params.input, "${projectDir}/assets/schema_input.json"))
+        .map { meta, fastq, fast5 ->
+            [ meta + [ single_end: true, rrna: meta.rrna.toLowerCase() ], fastq, fast5 ]
         }
+
+    reads = ch_samples.map { meta, fastq, _fast5 -> [ meta, fastq ] }
 
     // Get unique targets from samplesheet for validation
     ch_targets = reads.map { meta, _fastq -> meta.rrna }.unique()
@@ -131,10 +129,6 @@ workflow RNAMODBENCH {
         }
         .collect()
 
-    // Split reads by type for downstream FAST5 handling
-    native_reads = reads.filter { meta, _fastq -> meta.type == 'native' }
-    ivt_reads = reads.filter { meta, _fastq -> meta.type == 'ivt' }
-
     // =========================================================================
     // MAPPING
     // =========================================================================
@@ -142,59 +136,63 @@ workflow RNAMODBENCH {
 
     MAPPING_RRNA(reads, ch_references)
 
+    // Drop BAMs with too few primary mapped reads (e.g. a sample with no reads for a target).
+    // Counts come from samtools flagstat; an unparsable/empty flagstat (stub runs) counts as -1 = keep.
+
+    ch_mapped_counts = MAPPING_RRNA.out.flagstat.map { meta, flagstat ->
+        def line = flagstat.readLines().find { l -> l.contains('primary mapped') }
+        [ meta, line ? (line.tokenize(' ')[0] as long) : -1L ]
+    }
+
+    ch_bams_checked = MAPPING_RRNA.out.mapped_bams
+        .join(ch_mapped_counts)
+        .branch { _meta, _bam, _bai, n_mapped ->
+            pass: n_mapped < 0 || n_mapped >= params.min_mapped_reads
+            fail: true
+        }
+
+    ch_bams_checked.fail.map { meta, _bam, _bai, n_mapped ->
+        log.warn "Skipping '${meta.id}': ${n_mapped} primary mapped reads (< --min_mapped_reads ${params.min_mapped_reads})"
+    }
+
+    ch_mapped_bams = ch_bams_checked.pass.map { meta, bam, bai, _n -> [ meta, bam, bai ] }
+
     // =========================================================================
     // QC STATS
     // =========================================================================
     // Unified BAM channel - QC_STATS processes all BAMs regardless of target
 
-    QC_STATS(MAPPING_RRNA.out.mapped_bams)
+    QC_STATS(ch_mapped_bams)
 
     // =========================================================================
     // PREPARE SIGNAL DATA
     // =========================================================================
-    // Pooled FAST5 mode: require exactly one canonical FAST5 directory per type.
-    // Canonicalization uses real paths so symlink/path variants collapse.
-    native_fast5 = native_reads
-        .map { meta, _fastq ->
-            try {
-                meta.fast5_dir.toRealPath().toString()
-            } catch (Exception _e) {
-                error "ERROR: Could not resolve FAST5 directory for sample '${meta.id}' (${meta.type}): ${meta.fast5_dir}"
+    // Pooled FAST5 mode: exactly one FAST5 source (directory or .tar.gz) per sample type.
+    ch_fast5_sources = ch_samples
+        .map { meta, _fastq, fast5 -> [ meta.type, fast5SourceKey(fast5), fast5 ] }
+        .unique { type, key, _fast5 -> [ type, key ] }
+        .groupTuple()
+        .map { type, keys, fast5s ->
+            if (keys.size() != 1) {
+                error "ERROR: Pooled FAST5 mode requires exactly one FAST5 directory for type '${type}'. Found ${keys.size()}: ${keys.sort().join(', ')}"
             }
+            [ [ id: "${type}_fast5", type: type ], fast5s[0] ]
         }
-        .unique()
-        .collect()
-        .map { dirs ->
-            def sorted_dirs = dirs.collect { it -> it }.sort()
-            if (sorted_dirs.size() != 1) {
-                error "ERROR: Pooled FAST5 mode requires exactly one FAST5 directory for type 'native'. Found ${sorted_dirs.size()}: ${sorted_dirs.join(', ')}"
-            }
-            file(sorted_dirs[0], checkIfExists: true)
+        .branch { _meta, fast5 ->
+            archive: fast5.name.endsWith('.tar.gz') || fast5.name.endsWith('.tgz')
+            directory: true
         }
 
-    ivt_fast5 = ivt_reads
-        .map { meta, _fastq ->
-            try {
-                meta.fast5_dir.toRealPath().toString()
-            } catch (Exception _e) {
-                error "ERROR: Could not resolve FAST5 directory for sample '${meta.id}' (${meta.type}): ${meta.fast5_dir}"
-            }
-        }
-        .unique()
-        .collect()
-        .map { dirs ->
-            def sorted_dirs = dirs.collect { it -> it }.sort()
-            if (sorted_dirs.size() != 1) {
-                error "ERROR: Pooled FAST5 mode requires exactly one FAST5 directory for type 'ivt'. Found ${sorted_dirs.size()}: ${sorted_dirs.join(', ')}"
-            }
-            file(sorted_dirs[0], checkIfExists: true)
-        }
+    UNTARFAST5(ch_fast5_sources.archive)
+
+    ch_fast5_dirs = ch_fast5_sources.directory
+        .mix(UNTARFAST5.out.dir)
+        .map { meta, dir -> [ meta.type, dir ] }   // [ type, fast5_dir ]
 
     PREPARE_SIGNAL_DATA(
         MAPPING_RRNA.out.mapped_fastqs,
-        MAPPING_RRNA.out.mapped_bams,
-        native_fast5,
-        ivt_fast5
+        ch_mapped_bams,
+        ch_fast5_dirs
     )
 
     // =========================================================================
@@ -215,7 +213,7 @@ workflow RNAMODBENCH {
         SIGNAL_PROCESSING.out.tombo_resquiggled,
         SIGNAL_PROCESSING.out.eventalign,
         SIGNAL_PROCESSING.out.eventalign_xpore,
-        MAPPING_RRNA.out.mapped_bams,
+        ch_mapped_bams,
         ch_ref_map
     )
     ch_report_trigger = MODIFICATION_CALLING.out.done

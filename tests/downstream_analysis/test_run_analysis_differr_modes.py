@@ -56,7 +56,7 @@ def test_resolve_differr_runs_both_mode(tmp_path):
 def test_main_dispatches_dual_mode_runs(tmp_path, monkeypatch):
     calls = []
 
-    def _fake_load(_args, differr_score_field):
+    def _fake_load(_args, differr_score_field, reference_aliases=None):
         assert differr_score_field in {"g_fdr_neglog10", "g_stat"}
         return {"tombo": pd.DataFrame({"score": [1.0]})}
 

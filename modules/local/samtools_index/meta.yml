@@ -36,7 +36,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.bai':
+      - "*.bai":
           type: file
           description: BAM index file
           pattern: "*.bai"

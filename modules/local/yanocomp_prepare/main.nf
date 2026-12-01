@@ -3,8 +3,7 @@ process YANOCOMP_PREPARE {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    // No pre-built container available for yanocomp - Wave will build from conda environment
-    container null
+    container 'ghcr.io/bhargava-morampalli/rnamodbench-yanocomp:a9ae965-1'
 
     input:
     tuple val(meta), path(eventalign)

@@ -3,8 +3,9 @@ process TOMBO_TEXT_OUTPUT {
     label 'process_low'
 
     conda "${moduleDir}/environment.yml"
-    // No pre-built container available for ont-tombo - Wave will build from conda environment
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/ont-tombo_numpy_pandas_python:b8ae9a4174af1f1f' :
+        'community.wave.seqera.io/library/ont-tombo_numpy_pandas_python:09e7fad9590bd00b' }"
 
     input:
     tuple val(key), path(statistic), path(reference)

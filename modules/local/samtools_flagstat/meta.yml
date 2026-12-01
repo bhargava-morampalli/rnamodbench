@@ -37,7 +37,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*_flagstat.txt':
+      - "*_flagstat.txt":
           type: file
           description: Alignment statistics file
           pattern: "*_flagstat.txt"

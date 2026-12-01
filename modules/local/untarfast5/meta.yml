@@ -1,0 +1,55 @@
+name: "untarfast5"
+description: Unpack a .tar.gz archive of FAST5 files into a directory, so FAST5 inputs can be downloaded as one file
+keywords:
+  - untar
+  - fast5
+  - nanopore
+tools:
+  - tar:
+      description: GNU tar archiving utility
+      homepage: https://www.gnu.org/software/tar/
+      documentation: https://www.gnu.org/software/tar/manual/
+      licence: ["GPL-3.0-or-later"]
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with the sample type
+          e.g. `[ id:'native_fast5', type:'native' ]`
+    - archive:
+        type: file
+        description: gzipped tar archive containing FAST5 files (any folder layout)
+        pattern: "*.{tar.gz,tgz}"
+output:
+  dir:
+    - - meta:
+          type: map
+          description: Same map as the input
+      - ${meta.id}:
+          type: directory
+          description: Directory holding the unpacked FAST5 files
+  versions_tar:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - tar:
+          type: string
+          description: The name of the tool
+      - tar --version | head -n 1 | sed "s/^.* //":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - tar:
+          type: string
+          description: The name of the tool
+      - tar --version | head -n 1 | sed "s/^.* //":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@bhargava-morampalli"
+maintainers:
+  - "@bhargava-morampalli"

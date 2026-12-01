@@ -1,7 +1,6 @@
 channels:
   - conda-forge
   - bioconda
-  - defaults
 dependencies:
   - python=3.10
   - pip
@@ -16,4 +15,4 @@ dependencies:
   - rpy2
   - r-base=4.1
   - pip:
-    - eligos2
+      - eligos2

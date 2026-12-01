@@ -38,7 +38,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.hdf5':
+      - "*.hdf5":
           type: file
           description: HDF5 file containing processed eventalign data ready for
             comparison
