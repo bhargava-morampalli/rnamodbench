@@ -3,9 +3,7 @@ process EPINANO_ERROR {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'oras://community.wave.seqera.io/library/pysam_samtools_git_numpy_pruned:8ded0925b275ac26' :
-        'community.wave.seqera.io/library/pysam_samtools_git_numpy_pruned:7b3d397ed3473f51' }"
+    container 'ghcr.io/bhargava-morampalli/rnamodbench-epinano:eba4700-1'
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)
@@ -26,7 +24,7 @@ process EPINANO_ERROR {
     def zscore_threshold = task.ext.zscore ?: '3'
     def coverage_threshold = task.ext.coverage ?: '30'
     def error_threshold = task.ext.error_threshold ?: '0.1'
-    def epinano_home = task.ext.epinano_home ?: ''
+    def epinano_home = task.ext.epinano_home ?: '${EPINANO_HOME:-}'
     """
     # Capture stdout and stderr to log file
     exec > >(tee -a ${prefix}.log) 2>&1
@@ -44,7 +42,8 @@ process EPINANO_ERROR {
 
     mkdir -p ${prefix}
 
-    # Clone EpiNano at pinned commit (not pip-installable — it's standalone scripts)
+    # EpiNano is standalone scripts, not a package. The container sets EPINANO_HOME=/opt/epinano;
+    # without it (e.g. -profile conda) fetch the same pinned commit into the task directory.
     EPINANO_HOME="${epinano_home}"
     if [ -z "\$EPINANO_HOME" ]; then
         git init --quiet epinano_repo

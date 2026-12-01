@@ -3,9 +3,7 @@ process DRUMMER {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'oras://community.wave.seqera.io/library/bedtools_pysam_samtools_biopython_pruned:52f7d18f4986ef0d' :
-        'community.wave.seqera.io/library/bedtools_pysam_samtools_biopython_pruned:5e758d1b71cc5aeb' }"
+    container 'ghcr.io/bhargava-morampalli/rnamodbench-drummer:6683822-1'
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)
@@ -25,7 +23,7 @@ process DRUMMER {
     // Set p-value threshold to 1.0 to output ALL positions for ROC curve analysis
     def pval_threshold = task.ext.pval ?: '1.0'
     def odds_ratio = task.ext.odds_ratio ?: '0'
-    def drummer_home = task.ext.drummer_home ?: ''
+    def drummer_home = task.ext.drummer_home ?: '${DRUMMER_HOME:-}'
     """
     # Capture stdout and stderr to log file
     exec > >(tee -a ${prefix}.log) 2>&1
@@ -66,7 +64,8 @@ PY
 
     mkdir -p ${prefix}
 
-    # Clone DRUMMER at pinned commit (not pip-installable — standalone scripts)
+    # DRUMMER is standalone scripts, not a package. The container sets DRUMMER_HOME=/opt/drummer;
+    # without it (e.g. -profile conda) fetch the same pinned commit into the task directory.
     DRUMMER_HOME="${drummer_home}"
     if [ -z "\$DRUMMER_HOME" ]; then
         git init --quiet drummer_repo
