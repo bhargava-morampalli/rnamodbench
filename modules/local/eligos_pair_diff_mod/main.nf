@@ -3,9 +3,9 @@ process ELIGOS_PAIR_DIFF_MOD {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'docker://maestsi/nf-eligos:latest' :
-        'maestsi/nf-eligos:latest' }"
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'docker://docker.io/maestsi/nf-eligos@sha256:63128ccde934ceb6f1c3f24e0a276752d8c68ad4e055473763179614a0dffbdc' :
+        'docker.io/maestsi/nf-eligos@sha256:63128ccde934ceb6f1c3f24e0a276752d8c68ad4e055473763179614a0dffbdc' }"
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)
