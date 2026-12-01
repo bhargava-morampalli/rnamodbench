@@ -1,7 +1,8 @@
-name: generate_error_report
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
 channels:
   - conda-forge
   - bioconda
-  - defaults
 dependencies:
-  - python=3.10
+  - conda-forge::pandas=3.1.1
+  - conda-forge::python=3.14.10
