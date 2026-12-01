@@ -3,7 +3,7 @@ process DIFFERR {
     label 'process_high_memory'
 
     conda "${moduleDir}/environment.yml"
-    container null
+    container 'community.wave.seqera.io/library/pysam_samtools_click_git_pruned:40e89830d92dce94'
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)
@@ -12,7 +12,7 @@ process DIFFERR {
     tuple val(meta), path("${prefix}.bed"), emit: bed
     tuple val(meta), path("${prefix}.hdf5"), emit: hdf5, optional: true
     path "*.log"                           , emit: log, optional: true
-    tuple val("${task.process}"), val('differr'), eval('python -c \'import importlib.metadata as m; print(m.version("differr"))\' 2>/dev/null || echo unknown'), emit: versions_differr, topic: versions
+    tuple val("${task.process}"), val('differr'), val('a554d00'), emit: versions_differr, topic: versions
     tuple val("${task.process}"), val('python'), eval('python --version 2>&1 | sed \'s/Python //\' || echo unknown'), emit: versions_python, topic: versions
 
     when:
@@ -36,8 +36,16 @@ process DIFFERR {
     echo "Arguments: $args"
     echo "==========================================="
 
+    # DiffErr has no licence, so no published image contains it. Unless it is already installed
+    # (-profile conda installs it from environment.yml), install the pinned commit into the task directory.
     if ! command -v differr >/dev/null 2>&1; then
-        echo "ERROR: 'differr' command not found in environment. Install DiffErr in the module environment/container."
+        pip install --quiet --no-cache-dir --no-deps --target "\$PWD/.differr" \\
+            "git+https://github.com/bartongroup/differr_nanopore_DRS.git@a554d00c894d76cd4e91e2312cf88d611b0af3d2"
+        export PYTHONPATH="\$PWD/.differr\${PYTHONPATH:+:\$PYTHONPATH}"
+        export PATH="\$PWD/.differr/bin:\$PATH"
+    fi
+    if ! command -v differr >/dev/null 2>&1; then
+        echo "ERROR: 'differr' command not found and could not be installed."
         exit 1
     fi
 
