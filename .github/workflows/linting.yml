@@ -1,79 +1,57 @@
-name: Repository linting
+name: Linting
 on:
-  push:
-    branches:
-      - dev
   pull_request:
+  push:
+    branches: [main]
   release:
     types: [published]
-
+permissions:
+  contents: read
 jobs:
-  editorconfig:
+  pre-commit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install editorconfig-checker
-        run: npm install -g editorconfig-checker
-
-      - name: Run EditorConfig check
-        run: editorconfig-checker -exclude README.md $(find .* -type f | grep -v '.git\|.py\|.md\|json\|yml\|yaml\|html\|css\|work\|.nf-test\|.nextflow')
-
-  prettier:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install Prettier
-        run: npm install -g prettier
-
-      - name: Run Prettier --check
-        run: prettier --check ${GITHUB_WORKSPACE}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: nf-core/setup-nextflow@v3 # the nextflow-lint hook needs it
+      - uses: j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d # v3.1.0
 
   pipeline-sanity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Nextflow
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: nf-core/setup-nextflow@v3
+        with:
+          version: "25.10.4"
+      - name: Every supported profile resolves
+        run: for p in test,docker test,singularity test,docker,wave; do nextflow config -flat -profile "$p" . > /dev/null; done
+      - name: JSON schemas parse
+        run: for f in nextflow_schema.json assets/schema_input.json assets/schema_references.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Help renders from the schema
+        # --help still exits 1: after printing, the workflow runs and stops at its own --references check.
+        # Step 15 (validateParameters instead of manual checks) fixes that; then drop the "|| true".
         run: |
-          curl -s https://get.nextflow.io | bash
-          sudo mv nextflow /usr/local/bin/
-          nextflow -version
+          nextflow run . --help > help.txt 2>&1 || true
+          grep -q -- '--input' help.txt || { cat help.txt; exit 1; }
 
-      - name: Parse Nextflow configuration
-        run: nextflow config -flat > /tmp/nextflow.config.flat
-
-      - name: Validate JSON schemas
-        run: |
-          python -m json.tool nextflow_schema.json > /dev/null
-          python -m json.tool assets/schema_input.json > /dev/null
-          python -m json.tool assets/schema_references.json > /dev/null
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      # same versions as modules/local/downstream_analysis/environment.yml
+      - name: downstream_analysis unit tests
+        run: >
+          uv run --no-project --python 3.14
+          --with pytest --with pandas==3.1.1 --with numpy==2.5.4 --with scikit-learn==1.9.1
+          --with matplotlib==3.11.2 --with seaborn==0.13.2 --with upsetplot==0.9.0 --with matplotlib-venn==1.1.2
+          pytest tests/downstream_analysis -q
 
   branding-guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Check for legacy branding tokens
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: No legacy pipeline name (tool references like nf-core/setup-nextflow are fine)
         run: |
-          pattern='n[f]-c[o]re|n[f]c[o]re|n[f]-c[o]\.re|rna(modifications)'
-          set +e
-          git grep -niE "$pattern"
-          status=$?
-          set -e
-          if [[ $status -eq 0 ]]; then
-            echo "Legacy branding tokens were found in tracked files."
-            exit 1
-          fi
-          if [[ $status -gt 1 ]]; then
-            exit $status
+          if git grep -nIiE 'n[f]-c[o]re/rnamod|n[f]c[o]re[-_]rnamod|rna(modifications)'; then
+            echo "::error::Legacy pipeline name found"; exit 1
           fi
