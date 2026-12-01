@@ -19,6 +19,10 @@ process ELIGOS_PAIR_DIFF_MOD {
     task.ext.when == null || task.ext.when
 
     script:
+    // ELIGOS2 is not on conda or PyPI, so only the container provides it
+    if (workflow.profile.tokenize(',').intersect(['conda', 'mamba']).size() >= 1) {
+        error "ELIGOS_PAIR_DIFF_MOD does not support Conda. Please use Docker, Singularity or Podman instead."
+    }
     def args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}_eligos"
     """
