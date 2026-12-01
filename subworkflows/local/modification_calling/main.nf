@@ -113,8 +113,8 @@ workflow MODIFICATION_CALLING {
                 meta.id = key
                 meta.rrna = rrnas[0]
                 meta.replicate = replicates[0]
-                def native_idx = types.findIndexOf { it -> it == 'native' }
-                def ivt_idx = types.findIndexOf { it -> it == 'ivt' }
+                def native_idx = types.findIndexOf { t -> t == 'native' }
+                def ivt_idx = types.findIndexOf { t -> t == 'ivt' }
                 [ meta, hdf5s[native_idx], hdf5s[ivt_idx] ]
             }
 
@@ -142,8 +142,8 @@ workflow MODIFICATION_CALLING {
             }
             .map { key, types, collapsed_dirs, rrnas ->
                 def rrna = rrnas[0]
-                def native_idx = types.findIndexOf { it -> it == 'native' }
-                def ivt_idx = types.findIndexOf { it -> it == 'ivt' }
+                def native_idx = types.findIndexOf { t -> t == 'native' }
+                def ivt_idx = types.findIndexOf { t -> t == 'ivt' }
                 def native_dir = collapsed_dirs[native_idx]
                 def ivt_dir = collapsed_dirs[ivt_idx]
                 [ key, 'native', 'ivt', native_dir, ivt_dir, rrna ]
@@ -204,8 +204,8 @@ workflow MODIFICATION_CALLING {
                 has_native && has_ivt
             }
             .map { key, metas, bams_list, bais_list, types ->
-                def native_idx = types.findIndexOf { it -> it == 'native' }
-                def ivt_idx = types.findIndexOf { it -> it == 'ivt' }
+                def native_idx = types.findIndexOf { t -> t == 'native' }
+                def ivt_idx = types.findIndexOf { t -> t == 'ivt' }
                 def meta = [:]
                 meta.id = key
                 meta.rrna = metas[0].rrna
