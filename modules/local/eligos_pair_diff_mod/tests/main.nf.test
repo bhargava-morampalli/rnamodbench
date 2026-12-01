@@ -11,7 +11,6 @@ nextflow_process {
 
     test("Should work in stub mode") {
 
-        config "modules/local/eligos_pair_diff_mod/tests/nextflow.config"
         options "-stub"
 
         when {
