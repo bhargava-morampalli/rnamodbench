@@ -38,15 +38,15 @@ output:
     - - key:
           type: string
           description: Sample identifier/key
-      - '*.tombo.stats':
+      - "*.tombo.stats":
           type: file
           description: Tombo statistics file containing modification detection results
           pattern: "*.tombo.stats"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_tombo:
     - - ${task.process}:
           type: string

@@ -56,10 +56,10 @@ output:
             error analysis
           pattern: "*_epinano_error"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_epinano:
     - - ${task.process}:
           type: string

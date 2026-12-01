@@ -49,23 +49,23 @@ output:
       - fastq:
           type: file
           description: indexed output file
-          pattern: '*'
-      - '*.index':
+          pattern: "*"
+      - "*.index":
           type: file
           description: indexed output file
-          pattern: '*.index'
-      - '*.index.readdb':
+          pattern: "*.index"
+      - "*.index.readdb":
           type: file
           description: indexed output file
-          pattern: '*.index.readdb'
-      - '*.index.gzi':
+          pattern: "*.index.readdb"
+      - "*.index.gzi":
           type: file
           description: indexed output file
-          pattern: '*.index.gzi'
-      - '*.index.fai':
+          pattern: "*.index.gzi"
+      - "*.index.fai":
           type: file
           description: indexed output file
-          pattern: '*.index.fai'
+          pattern: "*.index.fai"
       - fast5_dir:
           type: directory
           description: indexed output directory

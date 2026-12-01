@@ -66,7 +66,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. [ id:'test', single_end:false ]
-      - '*.txt':
+      - "*.txt":
           type: file
           description: Eventalign output file with read_index column (xpore compatible)
           pattern: "*_eventalign_xpore.txt"

@@ -73,7 +73,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.txt':
+      - "*.txt":
           type: file
           description: Tab-delimited eventalign output with raw signal alignment
             information

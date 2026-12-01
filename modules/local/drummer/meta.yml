@@ -56,10 +56,10 @@ output:
             with candidate modification sites
           pattern: "*_drummer"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_drummer:
     - - ${task.process}:
           type: string

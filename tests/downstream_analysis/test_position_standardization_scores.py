@@ -25,4 +25,3 @@ def test_neglog10_fdr_score_is_passthrough():
 def test_fdr_score_is_transformed_to_neglog10():
     value = _mod._score_metric_from_raw("fdr", 1e-5)
     assert value > 4.9
-

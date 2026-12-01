@@ -6,17 +6,17 @@ The downstream analysis module evaluates and compares RNA modification detection
 
 ## Supported Tools
 
-| Tool | Score Type | Output Format |
-|------|-----------|---------------|
-| Tombo | p-value | CSV |
-| Yanocomp | FDR | BED |
-| Nanocompore | p-value | TSV |
-| xPore | probability | diffmod.table |
-| ELIGOS | p-value | TXT |
-| EpiNano | z-score | CSV |
-| DiffErr | neglog10_fdr or g_stat | BED |
-| DRUMMER | p-value | TSV |
-| JACUSA2 | score | BED |
+| Tool        | Score Type             | Output Format |
+| ----------- | ---------------------- | ------------- |
+| Tombo       | p-value                | CSV           |
+| Yanocomp    | FDR                    | BED           |
+| Nanocompore | p-value                | TSV           |
+| xPore       | probability            | diffmod.table |
+| ELIGOS      | p-value                | TXT           |
+| EpiNano     | z-score                | CSV           |
+| DiffErr     | neglog10_fdr or g_stat | BED           |
+| DRUMMER     | p-value                | TSV           |
+| JACUSA2     | score                  | BED           |
 
 ## Usage
 
@@ -45,19 +45,19 @@ python bin/downstream_analysis/run_analysis.py \
 
 ### Command-line options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--input-dir, -i` | Directory with tool outputs | Required |
-| `--ground-truth, -g` | CSV/TSV with known modification sites | Optional |
-| `--output-dir, -o` | Output directory | Required |
-| `--min-replicates` | Minimum replicates for consensus | `2` |
-| `--expected-replicates` | Expected replicates for quality check | `3` |
-| `--threshold` | Score threshold for significance | None |
-| `--differr-score-field` | DiffErr mode: `both`, `g_fdr_neglog10`, or `g_stat` | `both` |
-| `--references-csv` | References CSV for position standardization | Optional |
-| `--run-id` | Run identifier for collation | Optional |
-| `--coverage-label` | Coverage label for collation | Optional |
-| `--quality-label` | Quality label for collation | Optional |
+| Option                  | Description                                         | Default  |
+| ----------------------- | --------------------------------------------------- | -------- |
+| `--input-dir, -i`       | Directory with tool outputs                         | Required |
+| `--ground-truth, -g`    | CSV/TSV with known modification sites               | Optional |
+| `--output-dir, -o`      | Output directory                                    | Required |
+| `--min-replicates`      | Minimum replicates for consensus                    | `2`      |
+| `--expected-replicates` | Expected replicates for quality check               | `3`      |
+| `--threshold`           | Score threshold for significance                    | None     |
+| `--differr-score-field` | DiffErr mode: `both`, `g_fdr_neglog10`, or `g_stat` | `both`   |
+| `--references-csv`      | References CSV for position standardization         | Optional |
+| `--run-id`              | Run identifier for collation                        | Optional |
+| `--coverage-label`      | Coverage label for collation                        | Optional |
+| `--quality-label`       | Quality label for collation                         | Optional |
 
 ### Multi-run collation
 
@@ -76,14 +76,14 @@ python bin/downstream_analysis/collate_runs.py \
     --output collated_output
 ```
 
-| Option | Description |
-|--------|-------------|
-| `--runs` | Explicit paths to downstream analysis directories |
-| `--runs-root` | Root directory for auto-discovery |
-| `--run-glob` | Discovery pattern under `--runs-root` |
-| `--output, -o` | Output directory for merged CSVs |
-| `--tables` | Subset of tables to collate |
-| `--strict` | Non-zero exit on soft issues |
+| Option         | Description                                       |
+| -------------- | ------------------------------------------------- |
+| `--runs`       | Explicit paths to downstream analysis directories |
+| `--runs-root`  | Root directory for auto-discovery                 |
+| `--run-glob`   | Discovery pattern under `--runs-root`             |
+| `--output, -o` | Output directory for merged CSVs                  |
+| `--tables`     | Subset of tables to collate                       |
+| `--strict`     | Non-zero exit on soft issues                      |
 
 ## Output Structure
 

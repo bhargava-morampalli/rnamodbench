@@ -3,7 +3,7 @@ nextflow_process {
     name "Test Process EXTRACT_READ_IDS"
     script "../main.nf"
     process "EXTRACT_READ_IDS"
-    
+
     tag "modules"
     tag "extract_read_ids"
     tag "nanopore"

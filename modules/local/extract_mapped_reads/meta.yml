@@ -38,7 +38,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.fastq':
+      - "*.fastq":
           type: file
           description: FASTQ file containing only mapped reads
           pattern: "*.fastq"

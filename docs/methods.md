@@ -56,18 +56,18 @@ A custom Python analysis module (v1.0.0) was developed to standardise, compare, 
 
 **Score harmonisation for AUROC/AUPRC.** Tool-specific output statistics were transformed into a common ranking metric before AUROC/AUPRC computation. For p-value/FDR-like outputs, the transformed score was `-log10(value)`; for z-scores, `abs(z)` was used; score-based outputs were used as reported. The exact per-tool mapping used in this coverage analysis is shown below.
 
-| Tool | Exact statistic used | Transformation for AUROC/AUPRC | Status in this coverage analysis |
-| --- | --- | --- | --- |
-| Tombo | `stat` (KS-test p-value) | `-log10(p)` | Used |
-| Nanocompore | `GMM_logit_pvalue` | `-log10(p)` | Used |
-| xPore | `pval_*` (for example, `pval_ivt_vs_native`) | `-log10(p)` | Used |
-| nanoDoc | `scoreTotal` | Used as reported | Used (15 coverages only) |
-| Yanocomp | BED FDR score | `-log10(FDR)` | Used |
-| ELIGOS2 | `adjPval` | `-log10(adjPval)` | Used |
-| EpiNano | `delta_sum_err` from delta-sum_err prediction file | Used as reported | Used |
-| DiffErr | `g_stat` (G-test statistic) | Used as reported | Used |
-| DRUMMER | `G_padj` (fallback `OR_padj`) | `-log10(adjusted p)` | Used |
-| JACUSA2 | BED score column | Used as reported | Used |
+| Tool        | Exact statistic used                               | Transformation for AUROC/AUPRC | Status in this coverage analysis |
+| ----------- | -------------------------------------------------- | ------------------------------ | -------------------------------- |
+| Tombo       | `stat` (KS-test p-value)                           | `-log10(p)`                    | Used                             |
+| Nanocompore | `GMM_logit_pvalue`                                 | `-log10(p)`                    | Used                             |
+| xPore       | `pval_*` (for example, `pval_ivt_vs_native`)       | `-log10(p)`                    | Used                             |
+| nanoDoc     | `scoreTotal`                                       | Used as reported               | Used (15 coverages only)         |
+| Yanocomp    | BED FDR score                                      | `-log10(FDR)`                  | Used                             |
+| ELIGOS2     | `adjPval`                                          | `-log10(adjPval)`              | Used                             |
+| EpiNano     | `delta_sum_err` from delta-sum_err prediction file | Used as reported               | Used                             |
+| DiffErr     | `g_stat` (G-test statistic)                        | Used as reported               | Used                             |
+| DRUMMER     | `G_padj` (fallback `OR_padj`)                      | `-log10(adjusted p)`           | Used                             |
+| JACUSA2     | BED score column                                   | Used as reported               | Used                             |
 
 For EpiNano, both mismatch (`mis`) and sum-of-errors (`sum_err`) outputs were generated upstream. The downstream parser prioritised delta-sum_err prediction files (`*delta-sum_err*.prediction.csv`), falling back to sum-err and then mismatch files when the preferred output was absent. The `delta_sum_err` column was used as the ranking score (higher values indicating greater modification signal). Therefore, AUROC/AUPRC curves were generated for a single EpiNano track in this run.
 

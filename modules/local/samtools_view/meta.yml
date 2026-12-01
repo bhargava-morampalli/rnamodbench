@@ -12,7 +12,7 @@ tools:
   - samtools:
       description: |
         SAMtools is a suite of programs for interacting with high-throughput sequencing data.
-        It consists of three separate repositories: Samtools (reading/writing/editing/indexing/viewing SAM/BAM/CRAM format), 
+        It consists of three separate repositories: Samtools (reading/writing/editing/indexing/viewing SAM/BAM/CRAM format),
         BCFtools (reading/writing BCF2/VCF/gVCF files and calling/filtering/summarising SNP and short indel sequence variants),
         and HTSlib (a C library for reading/writing high-throughput sequencing data formats).
       homepage: http://www.htslib.org/
@@ -36,7 +36,7 @@ output:
           description: |
             Groovy Map containing sample information
             e.g. `[ id:'sample1', single_end:false ]`
-      - '*.bam':
+      - "*.bam":
           type: file
           description: BAM/CRAM/SAM file
           pattern: "*.{bam,cram,sam}"

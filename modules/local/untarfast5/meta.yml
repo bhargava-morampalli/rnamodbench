@@ -1,9 +1,9 @@
-name: 'untarfast5'
+name: "untarfast5"
 description: Unpack a .tar.gz archive of FAST5 files into a directory, so FAST5 inputs can be downloaded as one file
 keywords:
-    - untar
-    - fast5
-    - nanopore
+  - untar
+  - fast5
+  - nanopore
 tools:
   - tar:
       description: GNU tar archiving utility

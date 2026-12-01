@@ -42,10 +42,10 @@ output:
             with statistics and predictions)
           pattern: "diffmod"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_xpore:
     - - ${task.process}:
           type: string

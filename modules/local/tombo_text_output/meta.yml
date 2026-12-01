@@ -37,15 +37,15 @@ output:
     - - key:
           type: string
           description: Sample identifier/key
-      - '*.csv':
+      - "*.csv":
           type: file
           description: csv output file
-          pattern: '*.csv'
+          pattern: "*.csv"
   log:
-    - - '*.log':
+    - - "*.log":
           type: file
           description: Log file
-          pattern: '*.log'
+          pattern: "*.log"
   versions_tombo:
     - - ${task.process}:
           type: string

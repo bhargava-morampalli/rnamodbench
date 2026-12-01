@@ -12,4 +12,3 @@ dependencies:
   - conda-forge::scikit-learn=1.9.1
   - conda-forge::seaborn=0.13.2
   - conda-forge::upsetplot=0.9.0
-  

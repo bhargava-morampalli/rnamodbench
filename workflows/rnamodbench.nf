@@ -138,7 +138,7 @@ workflow RNAMODBENCH {
 
     // Drop BAMs with too few primary mapped reads (e.g. a sample with no reads for a target).
     // Counts come from samtools flagstat; an unparsable/empty flagstat (stub runs) counts as -1 = keep.
-    
+
     ch_mapped_counts = MAPPING_RRNA.out.flagstat.map { meta, flagstat ->
         def line = flagstat.readLines().find { l -> l.contains('primary mapped') }
         [ meta, line ? (line.tokenize(' ')[0] as long) : -1L ]
