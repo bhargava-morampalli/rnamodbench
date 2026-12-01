@@ -1,46 +1,34 @@
-name: Run nf-test
-description: Run nf-test for a specific shard
+name: "nf-test Action"
+description: "Runs nf-test with common setup steps"
 inputs:
+  profile:
+    description: "Profile to use"
+    required: true
   shard:
-    description: Current shard number
+    description: "Shard number for this CI job"
     required: true
-  total:
-    description: Total number of shards
+  total_shards:
+    description: "Total number of test shards"
     required: true
-  nxf-version:
-    description: Nextflow version to use
-    required: false
-    default: "latest-stable"
 runs:
   using: "composite"
   steps:
-    - name: Install Nextflow
-      shell: bash
-      run: |
-        if [[ "${{ inputs.nxf-version }}" != "latest-stable" ]]; then
-          export NXF_VER="${{ inputs.nxf-version }}"
-        fi
-        curl -s https://get.nextflow.io | bash
-        sudo mv nextflow /usr/local/bin/
-        nextflow -version
-
-    - name: Install nf-test
-      shell: bash
-      run: |
-        wget -qO- https://get.nf-test.com | bash
-        sudo mv nf-test /usr/local/bin/
-
-    - name: Setup Java
-      uses: actions/setup-java@v4
+    - uses: nf-core/setup-nextflow@v3
       with:
-        distribution: "temurin"
-        java-version: "17"
-
-    - name: Run nf-test
+        version: "${{ env.NXF_VERSION }}"
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      with:
+        python-version: "3.15"
+    - uses: nf-core/setup-nf-test@v2
+      with:
+        version: "${{ env.NFT_VER }}"
+        install-pdiff: true
+    - if: contains(inputs.profile, 'singularity')
+      uses: eWaterCycle/setup-apptainer@95b5c781df5f72fd2271cc3cff06904a09d2a087 # v3
+    - if: contains(inputs.profile, 'singularity')
       shell: bash
+      run: mkdir -p $NXF_SINGULARITY_CACHEDIR $NXF_SINGULARITY_LIBRARYDIR
+    - shell: bash
       run: |
-        nf-test test \
-          --shard ${{ inputs.shard }}/${{ inputs.total }} \
-          --profile test,docker \
-          --ci \
-          --verbose
+        nf-test test --profile=+${{ inputs.profile }} --ci --changed-since HEAD^ --verbose \
+          --tap=test.tap --shard ${{ inputs.shard }}/${{ inputs.total_shards }}
