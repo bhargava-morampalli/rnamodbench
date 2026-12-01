@@ -5,7 +5,7 @@ results/
 results_*/
 .DS_Store
 testing/
-samplesheets/
+/samplesheets/
 testing*
 *.pyc
 __pycache__/

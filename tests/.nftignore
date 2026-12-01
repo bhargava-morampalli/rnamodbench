@@ -1,0 +1,12 @@
+pipeline_info/*.{html,json,txt,yml,tsv,csv}
+qc/**/*.{pdf,png,feather}
+**/*.{h5,hdf5}
+single_fast5/**
+fast5_subset/**
+logs/**
+modifications/drummer/**/*.pdf
+modifications/nanocompore/**
+nanocompore/eventalign_collapse/**
+modifications/tombo/*.{csv,tombo.stats}
+modifications/xpore/**/diffmod.table
+modifications/yanocomp/**/*.{bed,json}

@@ -1,0 +1,5 @@
+sample,fastq,type,replicate,fast5_dir,target
+native_16s_rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fastq/native_16s_rep1.fastq.gz,native,rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fast5/native_fast5.tar.gz,16s
+ivt_16s_rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fastq/ivt_16s_rep1.fastq.gz,ivt,rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fast5/ivt_fast5.tar.gz,16s
+native_23s_rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fastq/native_23s_rep1.fastq.gz,native,rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fast5/ivt_fast5.tar.gz,23s
+ivt_23s_rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fastq/ivt_23s_rep1.fastq.gz,ivt,rep1,https://raw.githubusercontent.com/bhargava-morampalli/test-datasets/rnamodbench-v1.0/rnamodbench/fast5/ivt_fast5.tar.gz,23s
