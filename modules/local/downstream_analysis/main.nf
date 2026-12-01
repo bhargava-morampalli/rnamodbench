@@ -3,7 +3,9 @@ process DOWNSTREAM_ANALYSIS {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/matplotlib_matplotlib-venn_numpy_pandas_pruned:64123b52de299827' :
+        'community.wave.seqera.io/library/matplotlib_matplotlib-venn_numpy_pandas_pruned:7af2f45f5a2906d5' }"
 
     input:
     path(modifications_dir)

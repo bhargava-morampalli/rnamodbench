@@ -3,7 +3,9 @@ process DRUMMER {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/bedtools_pysam_samtools_biopython_pruned:52f7d18f4986ef0d' :
+        'community.wave.seqera.io/library/bedtools_pysam_samtools_biopython_pruned:5e758d1b71cc5aeb' }"
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)

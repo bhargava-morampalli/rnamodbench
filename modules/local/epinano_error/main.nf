@@ -3,7 +3,9 @@ process EPINANO_ERROR {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/pysam_samtools_git_numpy_pruned:8ded0925b275ac26' :
+        'community.wave.seqera.io/library/pysam_samtools_git_numpy_pruned:7b3d397ed3473f51' }"
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)

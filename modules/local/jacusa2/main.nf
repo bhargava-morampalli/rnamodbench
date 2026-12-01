@@ -3,7 +3,9 @@ process JACUSA2 {
     label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
-    container null
+    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+        'oras://community.wave.seqera.io/library/jacusa2_samtools:00f42a43ac7b3800' :
+        'community.wave.seqera.io/library/jacusa2_samtools:f086429fdbc0ea73' }"
 
     input:
     tuple val(meta), path(native_bam), path(native_bai), path(ivt_bam), path(ivt_bai), path(reference)
