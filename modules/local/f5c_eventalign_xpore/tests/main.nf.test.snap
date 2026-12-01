@@ -41,5 +41,48 @@
             "nf-test": "0.9.5",
             "nextflow": "26.04.3"
         }
+    },
+    "Should perform eventalign for xpore on nanopore data": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test_eventalign_xpore.txt:md5,468ed9b7bb0708f3b2a3391b64d4c59f"
+                    ]
+                ],
+                "1": [
+                    [
+                        "F5C_EVENTALIGN_XPORE",
+                        "f5c",
+                        "1.5"
+                    ]
+                ],
+                "eventalign": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": true
+                        },
+                        "test_eventalign_xpore.txt:md5,468ed9b7bb0708f3b2a3391b64d4c59f"
+                    ]
+                ],
+                "versions_f5c": [
+                    [
+                        "F5C_EVENTALIGN_XPORE",
+                        "f5c",
+                        "1.5"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-02T00:14:35.827797443",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.11.0"
+        }
     }
 }

@@ -27,7 +27,7 @@
                     [
                         "YANOCOMP_ANALYSIS",
                         "yanocomp",
-                        "unknown"
+                        "0.2"
                     ]
                 ],
                 "bed": [
@@ -55,15 +55,15 @@
                     [
                         "YANOCOMP_ANALYSIS",
                         "yanocomp",
-                        "unknown"
+                        "0.2"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-11-13T12:40:17.64581242",
+        "timestamp": "2026-12-02T00:09:10.325943094",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.08.0"
+            "nextflow": "26.11.0"
         }
     }
 }

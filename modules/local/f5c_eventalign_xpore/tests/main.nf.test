@@ -19,15 +19,15 @@ nextflow_process {
                 """
                 input[0] = [
                     [ id: 'test', single_end: true ],
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.fastq.gz", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.fastq.gz.index", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.fastq.gz.index.readdb", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.fastq.gz.index.gzi", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.fastq.gz.index.fai", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.sorted.bam", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/test.sorted.bam.bai", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/fast5/100read_fast5", checkIfExists: true),
-                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/genome.fasta", checkIfExists: true)
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.fastq.gz", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.fastq.gz.index", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.fastq.gz.index.readdb", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.fastq.gz.index.gzi", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.fastq.gz.index.fai", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.sorted.bam", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/reads.sorted.bam.bai", checkIfExists: true),
+                    file("${projectDir}/modules/local/f5c_eventalign/tests/data/16s/native_fast5", checkIfExists: true),
+                    file("${projectDir}/tests/data/16s_reference.fasta", checkIfExists: true)
                 ]
                 """
             }

@@ -8,7 +8,12 @@
                             "id": "test_stub",
                             "single_end": false
                         },
-                        "dataprep_test_stub"
+                        [
+                            "data.index",
+                            "data.json",
+                            "data.readcount",
+                            "eventalign.index"
+                        ]
                     ]
                 ],
                 "versions_xpore": [
@@ -20,10 +25,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-06-08T16:50:14.61323156",
+        "timestamp": "2026-12-02T00:08:59.363641076",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.11.0"
         }
     },
     "Should prepare xpore data directory from eventalign output": {
@@ -35,7 +40,13 @@
                             "id": "test",
                             "single_end": false
                         },
-                        "dataprep_test"
+                        [
+                            "data.index",
+                            "data.json",
+                            "data.log",
+                            "data.readcount",
+                            "eventalign.index"
+                        ]
                     ]
                 ],
                 "versions_xpore": [
@@ -47,10 +58,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-06-08T16:49:59.634143309",
+        "timestamp": "2026-12-02T00:08:56.027563268",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.11.0"
         }
     }
 }

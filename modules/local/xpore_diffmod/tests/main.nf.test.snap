@@ -5,7 +5,13 @@
                 "diffmod": [
                     [
                         "test",
-                        "test_diffmod"
+                        [
+                            "diffmod.log",
+                            "diffmod.table",
+                            [
+                                
+                            ]
+                        ]
                     ]
                 ],
                 "log": [
@@ -20,10 +26,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-06-08T17:00:06.821095913",
+        "timestamp": "2026-12-02T00:09:03.395001314",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.11.0"
         }
     },
     "Should work in stub mode": {
@@ -32,7 +38,9 @@
                 "diffmod": [
                     [
                         "test_stub",
-                        "test_stub_diffmod"
+                        [
+                            "diffmod.table"
+                        ]
                     ]
                 ],
                 "log": [
@@ -47,10 +55,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-06-08T16:50:44.954608067",
+        "timestamp": "2026-12-02T00:09:07.122076778",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.11.0"
         }
     }
 }

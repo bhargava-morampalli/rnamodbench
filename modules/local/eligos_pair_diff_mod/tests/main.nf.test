@@ -35,7 +35,7 @@ nextflow_process {
                     native_bai,
                     ivt_bam,
                     ivt_bai,
-                    file("${projectDir}/test_data/references/16S.fa", checkIfExists: true)
+                    file("${projectDir}/tests/data/16s_reference.fasta", checkIfExists: true)
                 ]
                 """
             }

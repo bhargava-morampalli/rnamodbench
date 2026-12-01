@@ -12,29 +12,31 @@
                             "replicate": "rep1",
                             "rrna": "16s"
                         },
-                        "test_16s_rep1_drummer"
+                        [
+                            "summary.txt"
+                        ]
                     ]
                 ],
                 "versions_drummer": [
                     [
                         "DRUMMER",
                         "drummer",
-                        "unknown"
+                        "6683822"
                     ]
                 ],
                 "versions_python": [
                     [
                         "DRUMMER",
                         "python",
-                        "3.10.19"
+                        "3.10.22"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-06-08T02:45:52.117707817",
+        "timestamp": "2026-12-02T00:06:37.078882535",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.11.0"
         }
     }
 }
