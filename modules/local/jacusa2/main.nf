@@ -50,23 +50,6 @@ process JACUSA2 {
     samtools calmd -b $ivt_bam $reference > ivt_md.bam 2>/dev/null
     samtools index ivt_md.bam
 
-    # Find JACUSA2 jar location (varies by installation)
-    # Search in common locations: CONDA_PREFIX, /opt/conda, /usr
-    JACUSA_JAR=""
-    for search_dir in "\${CONDA_PREFIX:-/opt/conda}" /opt/conda /usr; do
-        if [ -d "\$search_dir" ]; then
-            JACUSA_JAR=\$(find "\$search_dir" -name "JACUSA*.jar" 2>/dev/null | head -1)
-            if [ -n "\$JACUSA_JAR" ]; then
-                break
-            fi
-        fi
-    done
-
-    if [ -z "\$JACUSA_JAR" ]; then
-        echo "ERROR: Could not find JACUSA2 jar file" >&2
-        exit 1
-    fi
-
     # Run JACUSA2 call-2 for pairwise comparison
     # Condition 1: Native (modified)
     # Condition 2: IVT (unmodified/control)
@@ -74,7 +57,8 @@ process JACUSA2 {
     # -A: Show all sites including sites without variants
     # Output includes per-position scores useful for ROC curves
     # Note: JACUSA2 uses -R for reference FASTA (not -r which is for result file!)
-    java -jar \$JACUSA_JAR call-2 \\
+    # bioconda's JACUSA2 launcher runs the jar (the Singularity image has no `find` to locate it)
+    JACUSA2 call-2 \\
         -R $reference \\
         -p $task.cpus \\
         -T ${min_score} \\
