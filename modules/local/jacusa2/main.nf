@@ -57,7 +57,7 @@ process JACUSA2 {
     # -A: Show all sites including sites without variants
     # Output includes per-position scores useful for ROC curves
     # Note: JACUSA2 uses -R for reference FASTA (not -r which is for result file!)
-    # bioconda's JACUSA2 launcher runs the jar (the Singularity image has no `find` to locate it)    
+    # bioconda's JACUSA2 launcher runs the jar (the Singularity image has no `find` to locate it)
     JACUSA2 call-2 \\
         -R $reference \\
         -p $task.cpus \\
